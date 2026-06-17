@@ -1,0 +1,193 @@
+{
+  "jobId": "default",
+  "status": "ready",
+  "applicationProfile": {
+    "applicationType": "SPRING_BOOT_REST_API",
+    "frameworkSignals": {
+      "springBoot": true,
+      "restController": true,
+      "mvcController": false,
+      "uiFramework": null,
+      "legacyEnterprise": false,
+      "openApiSpec": null,
+      "springBootPackage": "com.example.demoproject1loginpage"
+    },
+    "recommendedFunctionalTools": [
+      "PLAYWRIGHT"
+    ],
+    "endpoints": [
+      {
+        "method": "POST",
+        "path": "/api/register",
+        "source_file": "UserController.java",
+        "controller": "UserController"
+      },
+      {
+        "method": "POST",
+        "path": "/api/login",
+        "source_file": "UserController.java",
+        "controller": "UserController"
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/delete",
+        "source_file": "UserController.java",
+        "controller": "UserController"
+      }
+    ],
+    "uiRoutes": [],
+    "runtime": {
+      "requiresServerStartup": true,
+      "defaultPort": 8080,
+      "allocatedPort": 62506,
+      "baseUrl": "http://localhost:62506"
+    }
+  },
+  "testPlan": {
+    "strategy": "source_analyzed_functional_tests",
+    "planning": {
+      "mode": "deterministic_profile_plus_llm",
+      "llmEnhanced": true,
+      "schemaVersion": "functional-test-plan.v3",
+      "endpointsDetected": 3,
+      "uiRoutesDetected": 0,
+      "pagesAnalyzed": 1,
+      "message": "Generated from deep source analysis: 3 API endpoint(s), 0 UI route(s), 1 page(s) analyzed for forms/fields/headings. Tests use actual form field names, page titles, and business flows.",
+      "llmProvider": "groq",
+      "llmAddedTests": 3,
+      "llmMessage": "LLM supplied valid structured functional tests that were merged into stable templates."
+    },
+    "tests": [
+      {
+        "name": "Verify UserController at /api/register handles POST submission",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/api/register",
+        "source_file": "UserController.java",
+        "controller": "UserController",
+        "route_type": "endpoint",
+        "method": "POST",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/api/register"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ]
+      },
+      {
+        "name": "Verify UserController at /api/login handles POST submission",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/api/login",
+        "source_file": "UserController.java",
+        "controller": "UserController",
+        "route_type": "endpoint",
+        "method": "POST",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/api/login"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ]
+      },
+      {
+        "name": "Verify UserController at /api/delete responds with content",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/api/delete",
+        "source_file": "UserController.java",
+        "controller": "UserController",
+        "route_type": "endpoint",
+        "method": "DELETE",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/api/delete"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ]
+      },
+      {
+        "name": "Navigate to login page and submit form with valid username and password",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/login",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/login"
+          },
+          {
+            "type": "fill",
+            "locator": "[name=username]",
+            "value": "testUser"
+          },
+          {
+            "type": "fill",
+            "locator": "[name=password]",
+            "value": "testPassword"
+          },
+          {
+            "type": "click",
+            "locator": "button[type=submit]"
+          }
+        ],
+        "method": "POST"
+      }
+    ]
+  },
+  "generatedFiles": [
+    "playwright/functional.spec.ts",
+    "playwright/package.json",
+    "playwright/playwright.config.ts"
+  ],
+  "runtime": {
+    "status": "ready",
+    "executionMode": "external_validation",
+    "containerRequired": false,
+    "containerAvailable": true,
+    "containerBinary": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+    "appStartCommand": "java -jar target/*.jar --server.port=62506",
+    "runnerCommands": [
+      {
+        "tool": "PLAYWRIGHT",
+        "command": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE run --rm -v C:\\migrations\\workspace_restores\\ad713643-f547-4b72-8dd9-3afba2f44647\\tests-20260617-075609-0973dfd3\\.functional_tests:/work -w /work/playwright mcr.microsoft.com/playwright npx playwright test --reporter=html,junit"
+      }
+    ],
+    "baseUrl": "http://localhost:62506",
+    "containerBaseUrl": "http://host.docker.internal:62506",
+    "message": "External validation mode \u2014 the application will be built, started on a dynamic port, and real test runners will execute against the live app."
+  },
+  "execution": {
+    "status": "failed",
+    "message": "External validation failed: No runnable Spring Boot jar was found or built; functional runtime tests were skipped. Build log tail:\nFAILURE: Build failed with an exception.\r\n\r\n* What went wrong:\r\nCould not open settings generic class cache for settings file 'C:\\migrations\\migration_job_copies\\9519f5f0316e483c83a6fa5a43a920e0-original\\demo-project1-loginpage\\settings.gradle' (C:\\Users\\HP\\.gradle\\caches\\7.6.1\\scripts\\89gkeyc8c7dxzzrj49zrxiiri).\r\n> BUG! exception in phase 'semantic analysis' in source unit '_BuildScript_' Unsupported class file major version 65\r\n\r\n* Try:\r\n> Run with --stacktrace option to get the stack trace.\r\n> Run with --info or --debug option to get more log output.\r\n> Run with --scan to get full insights.\r\n\r\n* Get more help at https://help.gradle.org\r\n\r\nBUILD FAILED in 850ms",
+    "startup": {
+      "required": true,
+      "started": false,
+      "message": "No runnable Spring Boot jar was found or built; functional runtime tests were skipped. Build log tail:\nFAILURE: Build failed with an exception.\r\n\r\n* What went wrong:\r\nCould not open settings generic class cache for settings file 'C:\\migrations\\migration_job_copies\\9519f5f0316e483c83a6fa5a43a920e0-original\\demo-project1-loginpage\\settings.gradle' (C:\\Users\\HP\\.gradle\\caches\\7.6.1\\scripts\\89gkeyc8c7dxzzrj49zrxiiri).\r\n> BUG! exception in phase 'semantic analysis' in source unit '_BuildScript_' Unsupported class file major version 65\r\n\r\n* Try:\r\n> Run with --stacktrace option to get the stack trace.\r\n> Run with --info or --debug option to get more log output.\r\n> Run with --scan to get full insights.\r\n\r\n* Get more help at https://help.gradle.org\r\n\r\nBUILD FAILED in 850ms"
+    },
+    "runners": [],
+    "tests_run": 4,
+    "tests_passed": 0,
+    "tests_failed": 4
+  },
+  "executionDetails": {
+    "status": "failed",
+    "tests_run": 4,
+    "tests_passed": 0,
+    "tests_failed": 4,
+    "message": "External validation failed: No runnable Spring Boot jar was found or built; functional runtime tests were skipped. Build log tail:\nFAILURE: Build failed with an exception.\r\n\r\n* What went wrong:\r\nCould not open settings generic class cache for settings file 'C:\\migrations\\migration_job_copies\\9519f5f0316e483c83a6fa5a43a920e0-original\\demo-project1-loginpage\\settings.gradle' (C:\\Users\\HP\\.gradle\\caches\\7.6.1\\scripts\\89gkeyc8c7dxzzrj49zrxiiri).\r\n> BUG! exception in phase 'semantic analysis' in source unit '_BuildScript_' Unsupported class file major version 65\r\n\r\n* Try:\r\n> Run with --stacktrace option to get the stack trace.\r\n> Run with --info or --debug option to get more log output.\r\n> Run with --scan to get full insights.\r\n\r\n* Get more help at https://help.gradle.org\r\n\r\nBUILD FAILED in 850ms",
+    "runners": []
+  }
+}
